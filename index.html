@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanya Fitria Ramadhani — Front-End Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #ffffff;
+      --card: #FFFFFF;
+      --accent: #5DADE2;
+      --accent-soft: #AED6F1;
+      --accent-dark: #2E86C1;
+      --text: #1B3A52;
+      --text-light: #5B8FAD;
+      --shadow: rgba(46, 134, 193, 0.14);
+      --shadow-md: rgba(46, 134, 193, 0.24);
+      --icon-bg: #DCEEFB;
+      --radius: 22px;
+      --radius-sm: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* --- Cute Background Elements --- */
+    .cute-elements {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: var(--accent-soft);
+      border-radius: 50px; opacity: 0.5;
+    }
+    .cloud::before, .cloud::after {
+      content: ''; position: absolute;
+      background: var(--accent-soft); border-radius: 50%;
+    }
+    .cloud-1 { width: 80px; height: 28px; top: 6%; left: -100px; animation: floatCloud 26s linear infinite; }
+    .cloud-1::before { width: 36px; height: 36px; top: -18px; left: 14px; }
+    .cloud-1::after  { width: 24px; height: 24px; top: -10px; left: 44px; }
+    .cloud-2 { width: 56px; height: 20px; top: 26%; left: -80px; animation: floatCloud 32s linear infinite 9s; opacity: 0.35; }
+    .cloud-2::before { width: 26px; height: 26px; top: -14px; left: 10px; }
+    .cloud-2::after  { width: 18px; height: 18px; top: -8px; left: 32px; }
+    .cloud-3 { width: 68px; height: 24px; top: 54%; left: -90px; animation: floatCloud 29s linear infinite 15s; opacity: 0.3; }
+    .cloud-3::before { width: 30px; height: 30px; top: -16px; left: 12px; }
+    .cloud-3::after  { width: 20px; height: 20px; top: -8px; left: 38px; }
+    .cloud-4 { width: 46px; height: 16px; top: 78%; left: -70px; animation: floatCloud 34s linear infinite 21s; opacity: 0.25; }
+    .cloud-4::before { width: 20px; height: 20px; top: -12px; left: 8px; }
+    .cloud-4::after  { width: 14px; height: 14px; top: -6px; left: 26px; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to   { transform: translateX(calc(100vw + 200px)); }
+    }
+
+    .star {
+      position: absolute; width: 6px; height: 6px;
+      background: var(--accent); border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .star::before {
+      content: '✦'; font-size: 10px; color: var(--accent-dark);
+      position: absolute; top: -4px; left: -2px;
+    }
+    .star-1 { top: 10%; right: 13%; animation-delay: 0s; }
+    .star-2 { top: 30%; right: 6%;  animation-delay: 1s; }
+    .star-3 { top: 45%; left: 8%;   animation-delay: 0.5s; }
+    .star-4 { top: 62%; right: 17%; animation-delay: 1.5s; }
+    .star-5 { top: 81%; left: 14%;  animation-delay: 2s; }
+    .star-6 { top: 18%; left: 20%;  animation-delay: 0.8s; }
+    .star-7 { top: 40%; right: 26%; animation-delay: 2.5s; }
+    .star-8 { top: 70%; left: 6%;   animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50%      { opacity: 0.7;  transform: scale(1.2); }
+    }
+
+    .bubble {
+      position: absolute;
+      border: 1.5px solid var(--accent-soft);
+      border-radius: 50%; opacity: 0.3;
+      animation: floatBubble 8s ease-in-out infinite;
+    }
+    .bubble-1 { width: 12px; height: 12px; bottom: 18%; right: 10%; animation-delay: 0s; }
+    .bubble-2 { width: 8px;  height: 8px;  bottom: 33%; left: 13%;  animation-delay: 2s; }
+    .bubble-3 { width: 16px; height: 16px; bottom: 48%; right: 22%; animation-delay: 4s; }
+    .bubble-4 { width: 10px; height: 10px; bottom: 13%; left: 28%;  animation-delay: 6s; }
+    .bubble-5 { width: 6px;  height: 6px;  bottom: 58%; left: 4%;   animation-delay: 1s; }
+
+    @keyframes floatBubble {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+      50%      { transform: translateY(-20px) rotate(5deg); opacity: 0.45; }
+    }
+
+    /* --- Layout & Typography --- */
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+      position: relative; z-index: 1;
+    }
+
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      animation: fadeInUp 0.7s ease forwards;
+    }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-d1 { animation-delay: 0.15s; }
+    .fade-in-d2 { animation-delay: 0.3s; }
+    .fade-in-d3 { animation-delay: 0.45s; }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* --- Hero Section --- */
+    .hero { text-align: center; padding: 30px 0 20px; }
+
+    .profile-pic-wrapper {
+      width: 128px; height: 128px;
+      margin: 0 auto 20px; border-radius: 50%;
+      padding: 4px; background: var(--accent-soft);
+      box-shadow: 0 8px 30px var(--shadow-md);
+      transition: transform 0.3s ease;
+    }
+    .profile-pic-wrapper:hover { transform: scale(1.05); }
+
+    .profile-pic {
+      width: 100%; height: 100%;
+      border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--card);
+    }
+
+    .hero-name {
+      font-size: 24px; font-weight: 600;
+      color: var(--text); margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+    .hero-role {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-light); letter-spacing: 1px;
+    }
+    .hero-divider {
+      width: 40px; height: 3px;
+      background: var(--accent); border-radius: 10px;
+      margin: 20px auto 0;
+    }
+
+    /* --- Sections & Cards --- */
+    .section { margin-top: 36px; }
+
+    .section-title {
+      font-size: 16px; font-weight: 600;
+      color: var(--text); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title .iconify { color: var(--accent-dark); font-size: 18px; }
+
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 24px; box-shadow: 0 4px 20px var(--shadow);
+      transition: box-shadow 0.3s ease;
+    }
+    .card:hover { box-shadow: 0 6px 28px var(--shadow-md); }
+    .card p { font-size: 13.5px; color: var(--text); line-height: 1.85; }
+
+    /* --- Grids & Lists --- */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .skill-item {
+      background: var(--card); border-radius: var(--radius-sm);
+      padding: 14px 16px; box-shadow: 0 3px 14px var(--shadow);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12.5px; color: var(--text);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .skill-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px var(--shadow-md);
+    }
+    .skill-icon {
+      width: 32px; height: 32px; background: var(--icon-bg);
+      border-radius: 10px; display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .skill-icon .iconify { font-size: 16px; color: var(--accent-dark); }
+
+    .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini-card {
+      background: var(--card); border-radius: var(--radius-sm);
+      padding: 18px 10px; box-shadow: 0 3px 14px var(--shadow);
+      text-align: center; cursor: default;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .mini-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 22px var(--shadow-md);
+    }
+    .mini-card-icon {
+      width: 40px; height: 40px; margin: 0 auto 8px;
+      background: var(--icon-bg); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mini-card-icon .iconify { font-size: 20px; color: var(--accent-dark); }
+    .mini-card-text { font-size: 11px; color: var(--text); line-height: 1.4; }
+
+    .list-items { display: flex; flex-direction: column; gap: 8px; }
+    .list-item {
+      background: var(--card); border-radius: var(--radius-sm);
+      padding: 14px 18px; box-shadow: 0 3px 14px var(--shadow);
+      display: flex; align-items: center; gap: 14px;
+      font-size: 13px; color: var(--text);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .list-item:hover {
+      transform: translateX(4px);
+      box-shadow: 0 5px 20px var(--shadow-md);
+    }
+    .list-item-icon {
+      width: 36px; height: 36px; background: var(--icon-bg);
+      border-radius: 10px; display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .list-item-icon .iconify { font-size: 17px; color: var(--accent-dark); }
+
+    .facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fact-card {
+      background: var(--card); border-radius: var(--radius-sm);
+      padding: 16px; box-shadow: 0 3px 14px var(--shadow);
+      font-size: 12px; color: var(--text); line-height: 1.6;
+      cursor: default; position: relative; overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .fact-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100%; height: 3px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .fact-card:hover::before { transform: scaleX(1); }
+    .fact-card:hover {
+      transform: translateY(-3px) rotate(-0.5deg);
+      box-shadow: 0 6px 22px var(--shadow-md);
+    }
+    .fact-card:nth-child(odd):hover { transform: translateY(-3px) rotate(0.5deg); }
+    .fact-icon {
+      width: 32px; height: 32px; background: var(--icon-bg);
+      border-radius: 10px; display: flex;
+      align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .fact-icon .iconify { font-size: 16px; color: var(--accent-dark); }
+    .fact-card.wide { grid-column: 1 / -1; }
+
+    /* --- Motto Section --- */
+    .motto-card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 32px 28px; box-shadow: 0 4px 20px var(--shadow);
+      text-align: center; position: relative;
+    }
+    .motto-quote {
+      font-size: 11px; font-weight: 400; color: var(--text);
+      line-height: 1.8; font-style: italic; margin-bottom: 10px;
+    }
+    .motto-quote::before {
+      content: '"'; font-size: 32px; color: var(--accent);
+      font-style: normal; line-height: 0;
+      vertical-align: -10px; margin-right: 2px;
+    }
+    .motto-quote::after {
+      content: '"'; font-size: 32px; color: var(--accent);
+      font-style: normal; line-height: 0;
+      vertical-align: -10px; margin-left: 2px;
+    }
+    .motto-author { font-size: 10px; color: var(--text-light); font-weight: 500; }
+    .motto-sparkle {
+      position: absolute; font-size: 14px; opacity: 0.4;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    .motto-sparkle:nth-child(1) { top: 12px; left: 16px;  animation-delay: 0s; }
+    .motto-sparkle:nth-child(2) { top: 10px; right: 18px; animation-delay: 0.7s; }
+    .motto-sparkle:nth-child(3) { bottom: 14px; left: 20px;  animation-delay: 1.4s; }
+    .motto-sparkle:nth-child(4) { bottom: 12px; right: 16px; animation-delay: 0.3s; }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.8) rotate(0deg); }
+      50%      { opacity: 0.6; transform: scale(1.1) rotate(15deg); }
+    }
+
+    /* --- Contact Section (New) --- */
+    .contact-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .contact-link {
+      flex: 1;
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 16px 8px;
+      box-shadow: 0 3px 14px var(--shadow);
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px var(--shadow-md);
+      background: #FAFDFF;
+    }
+
+    .contact-icon-box {
+      width: 36px;
+      height: 36px;
+      background: var(--icon-bg);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      transition: background 0.3s ease;
+    }
+    
+    .contact-link:hover .contact-icon-box {
+      background: var(--accent);
+    }
+
+    .contact-link:hover .contact-icon-box .iconify {
+      color: #fff;
+    }
+
+    .contact-icon-box .iconify {
+      font-size: 18px;
+      color: var(--accent-dark);
+      transition: color 0.3s ease;
+    }
+
+    .contact-label {
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- Footer --- */
+    .footer { text-align: center; margin-top: 40px; padding: 20px 0 10px; }
+    .footer-text { font-size: 11px; color: var(--text-light); }
+    .footer-heart {
+      color: var(--accent-dark); display: inline-block;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15%  { transform: scale(1.15); }
+      30%  { transform: scale(1); }
+      45%  { transform: scale(1.1); }
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 480px) {
+      .container { padding: 24px 16px 40px; }
+      .hero-name { font-size: 20px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .mini-grid { grid-template-columns: repeat(2, 1fr); }
+      .facts-grid { grid-template-columns: 1fr; }
+      .fact-card.wide { grid-column: 1; }
+      .card { padding: 20px; }
+      .motto-card { padding: 28px 20px; }
+      
+      .contact-link { padding: 14px 4px; }
+      .contact-label { font-size: 9px; }
+      .contact-icon-box { width: 32px; height: 32px; margin-bottom: 6px; }
+      .contact-icon-box .iconify { font-size: 16px; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-soft); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div class="cute-elements">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="star star-1"></div>
+    <div class="star star-2"></div>
+    <div class="star star-3"></div>
+    <div class="star star-4"></div>
+    <div class="star star-5"></div>
+    <div class="star star-6"></div>
+    <div class="star star-7"></div>
+    <div class="star star-8"></div>
+    <div class="bubble bubble-1"></div>
+    <div class="bubble bubble-2"></div>
+    <div class="bubble bubble-3"></div>
+    <div class="bubble bubble-4"></div>
+    <div class="bubble bubble-5"></div>
+  </div>
+
+  <div class="container">
+
+    <section class="hero">
+      <div class="fade-in">
+        <div class="profile-pic-wrapper">
+          <img src="foto vanya cantik.jpg" alt="Vanya" class="profile-pic">
+        </div>
+      </div>
+      <h1 class="hero-name fade-in fade-in-d1">Vanya Fitria Ramadhani</h1>
+      <p class="hero-role fade-in fade-in-d2">Front-End Developer</p>
+      <div class="hero-divider fade-in fade-in-d3"></div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="section-title">
+        <span class="iconify" data-icon="lucide:coffee"></span>
+        Tentang Aku
+      </h2>
+      <div class="card">
+        <p>Halo, aku Vanya Fitria Ramadhani<br><br>
+        Aku orang yang suka belajar hal baru, suka musik, dan lebih nyaman menikmati hal-hal sederhana. Kadang suka sibuk sendiri sama dunia kecilku, tapi juga senang mencoba banyak hal baru. Aku juga suka suasana yang tenang, dengerin musik sambil melakukan hal yang aku suka, dan menikmati proses kecil dalam hidup dengan caraku sendiri.</p>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="section-title">
+        <span class="iconify" data-icon="lucide:zap"></span>
+        Skills
+      </h2>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-icon"><span class="iconify" data-icon="lucide:rocket"></span></div>
+          Cepat belajar hal baru
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><span class="iconify" data-icon="lucide:clock"></span></div>
+          Manajemen waktu yang cukup baik
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><span class="iconify" data-icon="lucide:check-circle"></span></div>
+          Terbiasa tepat waktu
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><span class="iconify" data-icon="lucide:refresh-cw"></span></div>
+          Mudah beradaptasi
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><span class="iconify" data-icon="lucide:cpu"></span></div>
+          Mempelajari teknologi baru
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><span class="iconify" data-icon="lucide:wrench"></span></div>
+          Basic troubleshooting komputer
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="section-title">
+        <span class="iconify" data-icon="lucide:heart"></span>
+        Favorit
+      </h2>
+      <div class="mini-grid">
+        <div class="mini-card">
+          <div class="mini-card-icon"><span class="iconify" data-icon="lucide:headphones"></span></div>
+          <span class="mini-card-text">Mendengarkan musik</span>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon"><span class="iconify" data-icon="lucide:map-pin"></span></div>
+          <span class="mini-card-text">Eksplor suasana dan tempat baru</span>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon"><span class="iconify" data-icon="lucide:utensils"></span></div>
+          <span class="mini-card-text">Takoyaki dan jajanan lainnya</span>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon"><span class="iconify" data-icon="lucide:camera"></span></div>
+          <span class="mini-card-text">Mengabadikan momen</span>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon"><span class="iconify" data-icon="lucide:users"></span></div>
+          <span class="mini-card-text">Quality time bersama orang tersayang</span>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon"><span class="iconify" data-icon="lucide:clapperboard"></span></div>
+          <span class="mini-card-text">Film horor/romance & podcast horor</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="section-title">
+        <span class="iconify" data-icon="lucide:palette"></span>
+        Hobi
+      </h2>
+      <div class="list-items">
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:waves"></span></div>
+          Berenang dan bermain bulutangkis
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:chef-hat"></span></div>
+          Memasak
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:headphones"></span></div>
+          Mendengarkan musik
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:compass"></span></div>
+          Eksplor hal baru
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:book-open"></span></div>
+          Membaca buku
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:music-4"></span></div>
+          Menari
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="section-title">
+        <span class="iconify" data-icon="lucide:music"></span>
+        Favorite Playlist
+      </h2>
+      <div class="list-items">
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:guitar"></span></div>
+          Rebellion Rose
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:music-2"></span></div>
+          The Jansen
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:flame"></span></div>
+          SID (Superman Is Dead)
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:leaf"></span></div>
+          The Cloves and The Tobacco
+        </div>
+        <div class="list-item">
+          <div class="list-item-icon"><span class="iconify" data-icon="lucide:smile"></span></div>
+          The Changcuters
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="section-title">
+        <span class="iconify" data-icon="lucide:sparkles"></span>
+        Fakta Menarik
+      </h2>
+      <div class="facts-grid">
+        <div class="fact-card">
+          <div class="fact-icon"><span class="iconify" data-icon="lucide:hammer"></span></div>
+          Suka belajar lewat praktik langsung
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon"><span class="iconify" data-icon="lucide:alarm-clock"></span></div>
+          Disiplin waktu
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon"><span class="iconify" data-icon="lucide:cloud"></span></div>
+          Lebih suka suasana tenang dibanding terlalu ramai
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon"><span class="iconify" data-icon="lucide:eye"></span></div>
+          Punya alis yang nyambung
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon"><span class="iconify" data-icon="lucide:circle-off"></span></div>
+          Takut sama balon, kecuali yang tahan lama
+        </div>
+        <div class="fact-card">
+          <div class="fact-icon"><span class="iconify" data-icon="lucide:calculator"></span></div>
+          Bisa menghitung sambil diam
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <h2 class="section-title">
+        <span class="iconify" data-icon="lucide:quote"></span>
+        Motto
+      </h2>
+      <div class="motto-card">
+        <span class="motto-sparkle">✦</span>
+        <span class="motto-sparkle">✦</span>
+        <span class="motto-sparkle">✦</span>
+        <span class="motto-sparkle">✦</span>
+        <p class="motto-quote">Lakukan hal kecil apapun dengan cinta yang besar.</p>
+        <p class="motto-author">— Rebellion Rose</p>
+      </div>
+    </section>
+
+    <!-- Contact Section Added Here -->
+    <section class="section reveal">
+      <h2 class="section-title">
+        <span class="iconify" data-icon="lucide:mail"></span>
+        Contact
+      </h2>
+      <div class="contact-grid">
+        <a href="https://instagram.com/ryasunshine" target="_blank" class="contact-link">
+          <div class="contact-icon-box">
+            <span class="iconify" data-icon="mdi:instagram"></span>
+          </div>
+          <span class="contact-label">Instagram</span>
+        </a>
+        
+        <a href="mailto:vanyafitriaramadhani@email.com" class="contact-link">
+          <div class="contact-icon-box">
+            <span class="iconify" data-icon="lucide:mail"></span>
+          </div>
+          <span class="contact-label">Email</span>
+        </a>
+        
+        <a href="https://github.com/vanixo" target="_blank" class="contact-link">
+          <div class="contact-icon-box">
+            <span class="iconify" data-icon="mdi:github"></span>
+          </div>
+          <span class="contact-label">GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer reveal">
+      <p class="footer-text">dibuat dengan <span class="footer-heart">♥</span> oleh Vanya Fitria Ramadhani</p>
+    </footer>
+  </div>
+
+  <script>
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
